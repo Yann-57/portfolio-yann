@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Updated color palette to match design specifications */
+  --background: #f4ebe2;
+  --background-secondary: #ffffff;
+  --foreground: #0a0a0a;
+  --foreground-secondary: #0a0a0a;
+  --accent: #c69171;
+  --border: #e8e3de;
+
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #c4a89a;
+  --secondary-foreground: #ffffff;
+  --muted: #e8e3de;
+  --muted-foreground: #c4a89a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --input: #ffffff;
+  --ring: #c4a89a;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #c4a89a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e8e3de;
+  --sidebar-ring: #c4a89a;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f5f1ed;
+  --card: #1a1a1a;
+  --card-foreground: #f5f1ed;
+  --popover: #1a1a1a;
+  --popover-foreground: #f5f1ed;
+  --primary: #f5f1ed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #c4a89a;
+  --secondary-foreground: #0a0a0a;
+  --muted: #2a2a2a;
+  --muted-foreground: #c4a89a;
+  --accent: #c69171;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #c4a89a;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #f5f1ed;
+  --sidebar-primary: #f5f1ed;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #c4a89a;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #c4a89a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Cleaned all broken custom utility classes - using only Tailwind now */
+@keyframes scrollFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.smooth-scroll-in {
+  animation: scrollFadeIn 0.8s ease-out forwards;
+}
