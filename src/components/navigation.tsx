@@ -36,7 +36,7 @@ export default function Navigation() {
             href="#about"
             className="relative text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary group"
           >
-            About
+            À propos
             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-accent group-hover:w-full transition-all duration-300 ease-out"></span>
           </Link>
           <Link
@@ -50,19 +50,19 @@ export default function Navigation() {
             href="#projects"
             className="relative text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary group"
           >
-            Projects
+            Projets
             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-accent group-hover:w-full transition-all duration-300 ease-out"></span>
           </Link>
           <Link
             href="#testimonials"
             className="relative text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary group"
           >
-            Testimonials
+            Temoignages
             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-accent group-hover:w-full transition-all duration-300 ease-out"></span>
           </Link>
         </div>
 
-        <AnimatedButton variant="primary">Get in Touch</AnimatedButton>
+        <AnimatedButton variant="primary">Me contacter</AnimatedButton>
       </div>
     </nav>
   );

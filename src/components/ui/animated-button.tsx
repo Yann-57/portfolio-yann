@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import type { ReactNode } from "react"
+import type { ReactNode } from "react";
 
 interface AnimatedButtonProps {
-  children: ReactNode
-  onClick?: () => void
-  className?: string
-  variant?: "primary" | "secondary"
+  children: ReactNode;
+  onClick?: () => void;
+  className?: string;
+  variant?: "primary" | "secondary";
 }
 
 export default function AnimatedButton({
@@ -16,11 +16,11 @@ export default function AnimatedButton({
   variant = "primary",
 }: AnimatedButtonProps) {
   const baseClasses =
-    "px-10 py-4 rounded-full font-medium text-sm relative overflow-hidden group transition-all duration-300"
+    "px-10 py-4 rounded-md font-medium text-sm relative overflow-hidden group transition-all duration-300";
   const variantClasses =
     variant === "primary"
       ? "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-[0.98]"
-      : "border border-accent bg-transparent text-accent hover:bg-accent hover:text-white hover:scale-105 active:scale-[0.98]"
+      : "border border-accent bg-transparent text-accent hover:bg-accent hover:text-white hover:scale-105 active:scale-[0.98]";
 
   return (
     <button
@@ -38,5 +38,5 @@ export default function AnimatedButton({
       )}
       <span className="relative z-10">{children}</span>
     </button>
-  )
+  );
 }

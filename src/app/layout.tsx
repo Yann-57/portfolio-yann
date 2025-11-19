@@ -19,25 +19,24 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio - Fullstack Developer",
-  description: "Elegant portfolio showcasing fullstack development work",
-  generator: "v0.app",
-  icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+  title: "Yann Berlingeri | Développeur Fullstack PHP JavaScript & Next.js",
+  description: "Développeur fullstack basé au Laos, spécialisé en PHP, JavaScript et Next.js. Création d'applications web modernes et performantes. Portfolio et services de développement web.",
+  keywords: ["développeur fullstack", "PHP", "JavaScript", "Next.js", "React", "Laos", "application web", "développement sur-mesure"],
+  authors: [{ name: "Yann Berlingeri" }],
+  creator: "Yann Berlingeri",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "https://yannberlingeri.com",
+    title: "Yann Berlingeri | Développeur Fullstack PHP JavaScript & Next.js",
+    description: "Développeur fullstack basé au Laos, spécialisé en PHP, JavaScript et Next.js. Création d'applications web modernes et performantes.",
+    siteName: "Yann Berlingeri Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yann Berlingeri | Développeur Fullstack",
+    description: "Développeur fullstack spécialisé en PHP, JavaScript et Next.js",
+    creator: "@yannberlingeri",
   },
 };
 
@@ -47,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${plusJakartaSans.variable} ${dmSans.variable}`}>
+    <html lang="fr" className={`scroll-smooth ${plusJakartaSans.variable} ${dmSans.variable}`}>
       <body className={`${plusJakartaSans.className} antialiased`}>
         {children}
         <Analytics />

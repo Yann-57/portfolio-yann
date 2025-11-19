@@ -92,3 +92,17 @@
 .smooth-scroll-in {
   animation: scrollFadeIn 0.8s ease-out forwards;
 }
+
+/* Carousel animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 40s linear infinite;
+}

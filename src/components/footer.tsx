@@ -8,32 +8,36 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-background-secondary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <Link
-              href="/"
-              className="font-serif text-2xl font-semibold text-foreground"
-            >
-              Yann Berlingeri
-            </Link>
-          </div>
-
-          <div className="text-center">
-            <div className="flex gap-8 justify-center">
+            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Navigation</h3>
+            <div className="flex flex-col gap-2">
               <Link
-                href="#"
+                href="/"
                 className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
               >
-                About
+                Accueil
               </Link>
               <Link
-                href="#"
+                href="#about"
                 className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
               >
-                Projects
+                À propos
               </Link>
               <Link
-                href="#"
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Services
+              </Link>
+              <Link
+                href="#projects"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Projets
+              </Link>
+              <Link
+                href="#contact"
                 className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
               >
                 Contact
@@ -41,23 +45,94 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="text-right">
-            <div className="flex gap-4 justify-end">
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Services</h3>
+            <div className="flex flex-col gap-2">
+              <Link
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Développement Frontend
+              </Link>
+              <Link
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Développement Backend
+              </Link>
+              <Link
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Applications Fullstack
+              </Link>
+              <Link
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Optimisation SEO
+              </Link>
+              <Link
+                href="#services"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Maintenance
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Informations</h3>
+            <div className="flex flex-col gap-2">
               <Link
                 href="#"
-                className="text-foreground-secondary hover:text-accent transition-colors font-secondary"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Mentions légales
+              </Link>
+              <Link
+                href="#"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Politique de confidentialité
+              </Link>
+              <Link
+                href="#"
+                className="text-foreground-secondary hover:text-foreground transition-colors text-sm font-secondary"
+              >
+                Conditions générales
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Contact</h3>
+            <div className="flex flex-col gap-2 mb-4">
+              <p className="text-foreground-secondary text-sm font-secondary">contact@yannberlingeri.com</p>
+              <p className="text-foreground-secondary text-sm font-secondary">Vientiane, Laos</p>
+            </div>
+            <div className="flex gap-4">
+              <Link
+                href="https://github.com/yannberlingeri"
+                className="text-foreground-secondary hover:text-accent transition-colors font-secondary text-sm"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 GitHub
               </Link>
               <Link
-                href="#"
-                className="text-foreground-secondary hover:text-accent transition-colors font-secondary"
+                href="https://linkedin.com/in/yannberlingeri"
+                className="text-foreground-secondary hover:text-accent transition-colors font-secondary text-sm"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 LinkedIn
               </Link>
               <Link
-                href="#"
-                className="text-foreground-secondary hover:text-accent transition-colors font-secondary"
+                href="https://twitter.com/yannberlingeri"
+                className="text-foreground-secondary hover:text-accent transition-colors font-secondary text-sm"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Twitter
               </Link>
@@ -66,7 +141,8 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-border pt-8 text-center text-sm text-foreground-secondary font-secondary">
-          <p>&copy; {currentYear} Your Name. All rights reserved.</p>
+          <p className="mb-2">&copy; 2025 Yann Berlingeri - Développeur Fullstack | Tous droits réservés</p>
+          <p className="text-xs">Fait avec ❤️ et ☕ à Vientiane</p>
         </div>
       </div>
     </footer>
