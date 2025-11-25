@@ -2,7 +2,6 @@
 
 import Navigation from "@/components/navigation";
 import Hero from "@/components/hero";
-import Stats from "@/components/stats";
 import About from "@/components/about";
 import Services from "@/components/services";
 import Projects from "@/components/projects";
@@ -15,10 +14,9 @@ export default function Home() {
     <main className="overflow-hidden">
       <Navigation />
       <Hero />
-      <Stats />
       <About />
-      <Services />
       <Projects />
+      <Services />
       {/* <Testimonials /> */}
       <Contact />
       <Footer />

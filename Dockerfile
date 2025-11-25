@@ -3,6 +3,7 @@ FROM node:20
 
 # Installer pnpm globalement
 RUN npm install -g pnpm
+ENV PATH="/app/node_modules/.bin:${PATH}"
 
 # Set the working directory inside the container
 WORKDIR /app

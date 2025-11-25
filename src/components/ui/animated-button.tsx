@@ -7,6 +7,7 @@ interface AnimatedButtonProps {
   onClick?: () => void;
   className?: string;
   variant?: "primary" | "secondary";
+  disabled?: boolean;
 }
 
 export default function AnimatedButton({
@@ -14,17 +15,19 @@ export default function AnimatedButton({
   onClick,
   className = "",
   variant = "primary",
+  disabled = false,
 }: AnimatedButtonProps) {
   const baseClasses =
-    "px-10 py-4 rounded-md font-medium text-sm relative overflow-hidden group transition-all duration-300";
+    "px-10 py-4 rounded-md font-medium text-sm relative overflow-hidden group transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
   const variantClasses =
     variant === "primary"
-      ? "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-[0.98]"
-      : "border border-accent bg-transparent text-accent hover:bg-accent hover:text-white hover:scale-105 active:scale-[0.98]";
+      ? "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-[0.98] disabled:hover:scale-100"
+      : "border border-accent bg-transparent text-accent hover:bg-accent hover:text-white hover:scale-105 active:scale-[0.98] disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:text-accent";
 
   return (
     <button
       onClick={onClick}
+      disabled={disabled}
       className={`${baseClasses} ${variantClasses} ${className}`}
     >
       {variant === "primary" && (

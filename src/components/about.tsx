@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import AnimatedButton from "./ui/animated-button";
 
 export default function About() {
@@ -10,12 +11,15 @@ export default function About() {
     >
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl overflow-hidden">
-              <img
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative rounded-3xl overflow-hidden aspect-square w-full max-w-xs md:max-w-sm lg:max-w-none">
+              <Image
                 src="/yann.png"
                 alt="Yann Berlingeri"
-                className="w-full h-full object-contain"
+                fill
+                className="object-contain"
+                sizes="(max-width: 768px) 300px, (max-width: 1024px) 400px, 40vw"
+                priority
               />
             </div>
           </div>
@@ -26,53 +30,49 @@ export default function About() {
               À propos <span className="text-accent">de moi</span>
             </h2>
             <p className="text-base text-foreground-secondary mb-2 leading-relaxed font-secondary font-semibold">
-              Développeur passionné basé au Laos
+              Développeur fullstack depuis 4+ ans
             </p>
             <p className="text-lg text-foreground-secondary mb-6 leading-relaxed font-secondary">
-              Bonjour ! Je suis Yann, développeur fullstack basé à Vientiane.
-              Passionné par le web, je crée des applications modernes qui
-              allient design élégant et performance technique.
+              Bonjour ! Je suis Yann, développeur fullstack spécialisé dans la création
+              d'applications web modernes. Je transforme vos idées en produits digitaux
+              performants qui captivent vos utilisateurs et font grandir votre business.
             </p>
             <p className="text-lg text-foreground-secondary mb-8 leading-relaxed font-secondary">
-              Ma stack : PHP, JavaScript, Next.js et React. J'ai développé mon
-              propre boilerplate avec auth, i18n et theming pour démarrer vos
-              projets rapidement sans compromis sur la qualité.
+              J'ai développé mon propre boilerplate Next.js/React avec authentification complète,
+              internationalisation et theming avancé. Résultat : vos projets démarrent en quelques
+              jours au lieu de semaines, sans compromis sur la qualité du code.
             </p>
             <div className="mb-8">
-              <ul className="space-y-2 text-foreground-secondary font-secondary">
+              <ul className="space-y-3 text-foreground-secondary font-secondary">
                 <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Architecture propre et maintenable</span>
+                  <span className="text-accent mr-3 text-xl">✓</span>
+                  <span><strong className="text-foreground">Stack moderne :</strong> Next.js, React, PHP, TypeScript, Tailwind CSS</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Code optimisé pour la performance</span>
+                  <span className="text-accent mr-3 text-xl">✓</span>
+                  <span><strong className="text-foreground">Livraison rapide :</strong> Boilerplate prêt à l'emploi pour démarrer vos projets en production</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Design responsive multi-devices</span>
+                  <span className="text-accent mr-3 text-xl">✓</span>
+                  <span><strong className="text-foreground">Expertise DevOps :</strong> Docker, CI/CD, déploiement automatisé</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Intégration d&apos;API et services tiers</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Support multilingue (i18n)</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-accent mr-2">✓</span>
-                  <span>Déploiement et CI/CD</span>
+                  <span className="text-accent mr-3 text-xl">✓</span>
+                  <span><strong className="text-foreground">Avantage Remote (Laos 🇱🇦) :</strong> Je travaille pendant que vous dormez. Vos demandes du soir sont traitées pour le lendemain matin.</span>
                 </li>
               </ul>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <AnimatedButton variant="primary">
-                Télécharger mon CV
-              </AnimatedButton>
-              <AnimatedButton variant="secondary">
-                Voir mon GitHub
-              </AnimatedButton>
+              <a href="#projects">
+                <AnimatedButton variant="primary">
+                  Découvrir mes projets
+                </AnimatedButton>
+              </a>
+              <a href="https://github.com/Yann-57" target="_blank" rel="noopener noreferrer">
+                <AnimatedButton variant="secondary">
+                  Voir mon GitHub
+                </AnimatedButton>
+              </a>
             </div>
           </div>
         </div>

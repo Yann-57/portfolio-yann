@@ -46,8 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`scroll-smooth ${plusJakartaSans.variable} ${dmSans.variable}`}>
-      <body className={`${plusJakartaSans.className} antialiased`}>
+    <html lang="fr" className={`scroll-smooth ${plusJakartaSans.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <body className={`${plusJakartaSans.className} antialiased`} suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

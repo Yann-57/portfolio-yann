@@ -1,115 +1,126 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import AnimatedButton from "./ui/animated-button";
+import { motion } from "framer-motion";
 
 export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setIsVisible(true);
+    setMounted(true);
   }, []);
 
+  const carouselImages = [
+    {
+      src: "/projet1.png",
+      alt: "Projet 1",
+    },
+    {
+      src: "/projet2.png",
+      alt: "Projet 2",
+    },
+    {
+      src: "/projet3.png",
+      alt: "Projet 3",
+    },
+    {
+      src: "/projet4.png",
+      alt: "Projet 4",
+    }
+  ];
+
+  if (!mounted) return null;
+
   return (
-    <section className="pt-40 pb-20 lg:pt-56 lg:pb-32 bg-background">
-      <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground mb-6 leading-tight">
-            <span className="text-accent">Créez</span> des applications web qui{" "}
-            <span className="text-accent"> performent</span>
-          </h1>
+    <section className="relative pt-32 pb-12 lg:pt-48 lg:pb-20 overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 -z-10 bg-background">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-accent/5 rounded-full blur-3xl opacity-20" />
+        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+      </div>
 
-          <p className="text-lg text-foreground-secondary max-w-2xl mx-auto mb-8 leading-relaxed font-secondary">
-            Développeur fullstack PHP & JavaScript. Je transforme vos idées en
-            solutions digitales robustes et élégantes.
-          </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-20">
+        <div className="text-center max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-muted/50 text-foreground-secondary text-sm font-medium mb-8 border border-border/50 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              Disponible pour de nouveaux projets
+            </span>
+          </motion.div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <AnimatedButton variant="primary">Voir mes projets</AnimatedButton>
-            <AnimatedButton variant="secondary">Me contacter</AnimatedButton>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-8 tracking-tight leading-[1.1]"
+          >
+            Créez des expériences web <br className="hidden sm:block" />
+            <span className="text-foreground italic relative inline-block">
+              inoubliables
+              <svg className="absolute w-full h-3 -bottom-1 left-0 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <path d="M0 5 Q 50 10 100 5" stroke="#c69171" strokeWidth="8" fill="none"  />
+              </svg>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-xl text-foreground-secondary max-w-2xl mx-auto mb-10 leading-relaxed font-secondary"
+          >
+            Développeur Fullstack passionné. Je conçois des applications performantes 
+            et esthétiques qui transforment vos visiteurs en clients fidèles.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <a href="#projects">
+              <AnimatedButton variant="primary">Découvrir mes projets</AnimatedButton>
+            </a>
+            <a href="#contact">
+              <AnimatedButton variant="secondary">Me contacter</AnimatedButton>
+            </a>
+          </motion.div>
         </div>
       </div>
 
-      <div className="w-full">
-        <div
-          className={`transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <div className="relative w-full h-96 overflow-hidden">
-            <div className="carousel-container w-full h-full">
-              <div className="carousel-track flex gap-6 animate-scroll">
-                <img
-                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
-                  alt="Analytics Dashboard"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
-                  alt="Data Visualization"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80"
-                  alt="E-Commerce Dashboard"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&q=80"
-                  alt="Mobile Shopping App"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=1200&q=80"
-                  alt="Modern Workspace"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
-                  alt="Team Collaboration"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                {/* Duplicate images for seamless loop */}
-                <img
-                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
-                  alt="Analytics Dashboard"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
-                  alt="Data Visualization"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80"
-                  alt="E-Commerce Dashboard"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&q=80"
-                  alt="Mobile Shopping App"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=1200&q=80"
-                  alt="Modern Workspace"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80"
-                  alt="Team Collaboration"
-                  className="h-96 object-contain flex-shrink-0"
-                />
-              </div>
+      {/* Full Width Infinite Carousel */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.5 }}
+        className="relative w-full overflow-hidden py-10 bg-background/50 backdrop-blur-sm border-y border-border/50"
+      >
+        <div className="flex gap-4 animate-scroll w-max hover:[animation-play-state:paused]">
+          {[...carouselImages, ...carouselImages, ...carouselImages].map((img, index) => (
+            <div
+              key={index}
+              className="relative h-[320px] w-[600px] flex-shrink-0 rounded-xl overflow-hidden border border-border/50"
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                fill
+                className="object-cover"
+                sizes="600px"
+                priority={index < 4}
+              />
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
+

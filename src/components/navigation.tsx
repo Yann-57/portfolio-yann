@@ -61,8 +61,10 @@ export default function Navigation() {
             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-accent group-hover:w-full transition-all duration-300 ease-out"></span>
           </Link>
         </div>
-
-        <AnimatedButton variant="primary">Me contacter</AnimatedButton>
+        <a href="#contact" >
+          <AnimatedButton variant="primary">Me contacter</AnimatedButton>
+        </a>
+        
       </div>
     </nav>
   );

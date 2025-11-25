@@ -113,7 +113,7 @@ export default function Footer() {
             </div>
             <div className="flex gap-4">
               <Link
-                href="https://github.com/yannberlingeri"
+                href="https://github.com/Yann-57"
                 className="text-foreground-secondary hover:text-accent transition-colors font-secondary text-sm"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -6,6 +6,8 @@ import { useState } from "react";
 import AnimatedButton from "./ui/animated-button";
 
 export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -35,21 +37,47 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    setFormData({
-      name: "",
-      email: "",
-      company: "",
-      budget: "",
-      message: "",
-      consent: false,
-    });
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Une erreur est survenue");
+      }
+
+      setSubmitStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        budget: "",
+        message: "",
+        consent: false,
+      });
+      // Reset status after 5 seconds
+      setTimeout(() => setSubmitStatus("idle"), 5000);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section className="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-background">
+    <section id="contact" className="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground mb-4 leading-snug">
@@ -142,9 +170,19 @@ export default function Contact() {
               J&apos;accepte d&apos;être recontacté par email
             </label>
           </div>
-          <AnimatedButton variant="primary" className="w-full">
-            Envoyer le message
+          <AnimatedButton variant="primary" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Envoi en cours..." : "Envoyer le message"}
           </AnimatedButton>
+          {submitStatus === "success" && (
+            <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-600 text-center">
+              Message envoyé avec succès ! Je vous répondrai sous 24h.
+            </div>
+          )}
+          {submitStatus === "error" && (
+            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-center">
+              Une erreur est survenue. Veuillez réessayer ou m'envoyer un email directement.
+            </div>
+          )}
         </form>
 
         <div className="mt-12 text-center">
